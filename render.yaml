@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: smart-airport-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-airport-db
+          property: connectionString
+      - key: AUTO_FALLBACK_TO_SQLITE
+        value: "true"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SIMULATION_ONLY_MODE
+        value: "true"
+
+  - type: web
+    name: smart-airport-soc-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: BACKEND_API_URL
+        value: https://smart-airport-api.onrender.com
+
+databases:
+  - name: smart-airport-db
+    databaseName: smart_airport_security
+    plan: free

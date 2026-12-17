@@ -5,14 +5,29 @@ from typing import Any, Dict, Optional
 import requests
 
 
-DEFAULT_API_URL = os.getenv("BACKEND_API_URL", "http://127.0.0.1:8000")
+DEFAULT_API_URL = "http://127.0.0.1:8000"
+
+
+def resolve_backend_url() -> str:
+    """Resolve FastAPI backend URL from env var, Streamlit secrets, or local default."""
+    env_url = os.getenv("BACKEND_API_URL")
+    if env_url:
+        return env_url.strip().rstrip("/")
+    try:
+        import streamlit as st
+        secret_url = st.secrets.get("BACKEND_API_URL")
+        if secret_url:
+            return str(secret_url).strip().rstrip("/")
+    except Exception:
+        pass
+    return DEFAULT_API_URL
 
 
 class SOCApiClient:
     """Wrapper for authenticated FastAPI backend calls."""
 
-    def __init__(self, base_url: str = DEFAULT_API_URL, token: Optional[str] = None):
-        self.base_url = base_url.rstrip("/")
+    def __init__(self, base_url: Optional[str] = None, token: Optional[str] = None):
+        self.base_url = (base_url or resolve_backend_url()).rstrip("/")
         self.token = token
 
     def _headers(self) -> Dict[str, str]:

@@ -8,7 +8,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from dashboard.api_client import SOCApiClient
+from dashboard.api_client import SOCApiClient, resolve_backend_url
 from dashboard.pages.operations_pages import (
     render_audit_page,
     render_harness_page,
@@ -55,7 +55,8 @@ def main() -> None:
 
     token = st.session_state.get("token")
     user = st.session_state.get("user")
-    client = SOCApiClient(token=token)
+    configured_url = st.session_state.get("backend_api_url") or resolve_backend_url()
+    client = SOCApiClient(base_url=configured_url, token=token)
 
     with st.sidebar:
         st.markdown("## 🛡️ Smart Airport SOC")
@@ -64,7 +65,12 @@ def main() -> None:
             health = client.health()
             st.success(f"API Online | DB: {health['database_backend']}")
         except Exception:
-            st.error("Backend API Offline (start uvicorn)")
+            st.error(f"Backend API Offline ({configured_url})")
+            with st.expander("Configure Backend API URL"):
+                new_url = st.text_input("FastAPI URL", value=configured_url, placeholder="https://your-api.onrender.com")
+                if st.button("Connect Backend"):
+                    st.session_state["backend_api_url"] = new_url.strip().rstrip("/")
+                    st.rerun()
 
         if user:
             st.markdown(f"**Operator:** `{user['username']}` (`{user['role']}`)")

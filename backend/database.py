@@ -13,10 +13,20 @@ logger = logging.getLogger(__name__)
 Base = declarative_base()
 
 
+def _normalize_db_url(url: str) -> str:
+    """Normalize managed cloud PostgreSQL URLs (postgres:// -> postgresql+psycopg2://)."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
 def _create_engine_for_url(url: str) -> Engine:
-    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+    normalized = _normalize_db_url(url)
+    connect_args = {"check_same_thread": False} if normalized.startswith("sqlite") else {}
     return create_engine(
-        url,
+        normalized,
         connect_args=connect_args,
         pool_pre_ping=True,
         future=True,
