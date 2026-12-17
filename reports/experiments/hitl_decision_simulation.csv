@@ -1,0 +1,5 @@
+authority_level,count,requires_human,simulated_operator_accuracy
+LEVEL_1_LOW,162,False,
+LEVEL_2_MEDIUM,92,True,0.96
+LEVEL_3_HIGH,46,True,0.96
+UNCERTAIN,0,True,0.96

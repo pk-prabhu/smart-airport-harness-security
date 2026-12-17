@@ -1,0 +1,112 @@
+{
+  "version_tag": "random_forest_cic_ids2017_test_20261216052759",
+  "algorithm": "random_forest",
+  "dataset_name": "CIC-IDS2017-Test",
+  "preprocessing": {
+    "dataset_family": "CIC-IDS2017",
+    "label_column": "Label",
+    "split_strategy": "stratified",
+    "random_seed": 42,
+    "cleaning_stats": {
+      "initial_rows": 300,
+      "duplicates_removed": 0,
+      "rows_after_cleaning": 300,
+      "inf_values_converted_to_nan": 1,
+      "excluded_columns_count": 3
+    },
+    "raw_feature_count": 19,
+    "selected_feature_count": 12,
+    "selected_features": [
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Flow IAT Mean",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "Average Packet Size",
+      "Active Mean",
+      "Idle Mean"
+    ],
+    "train_samples": 240,
+    "test_samples": 60,
+    "class_balance_train": {
+      "BENIGN": 132,
+      "MALICIOUS": 108
+    },
+    "class_balance_test": {
+      "BENIGN": 33,
+      "MALICIOUS": 27
+    },
+    "imbalance_ratio_train": 1.222,
+    "preprocessor_path": "C:\\Harness_Ieee\\ml\\saved_models\\preprocessor_CIC-IDS2017_42.joblib"
+  },
+  "metrics": {
+    "sample_count": 60,
+    "accuracy": 0.983333,
+    "precision": 0.964286,
+    "recall": 1.0,
+    "f1_score": 0.981818,
+    "false_positive_rate": 0.030303,
+    "roc_auc": 0.998878,
+    "confusion_matrix": {
+      "tn": 32,
+      "fp": 1,
+      "fn": 0,
+      "tp": 27,
+      "matrix": [
+        [
+          32,
+          1
+        ],
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    "classification_report": {
+      "BENIGN": {
+        "precision": 1.0,
+        "recall": 0.9696969696969697,
+        "f1-score": 0.9846153846153847,
+        "support": 33.0
+      },
+      "MALICIOUS": {
+        "precision": 0.9642857142857143,
+        "recall": 1.0,
+        "f1-score": 0.9818181818181818,
+        "support": 27.0
+      },
+      "accuracy": 0.9833333333333333,
+      "macro avg": {
+        "precision": 0.9821428571428572,
+        "recall": 0.9848484848484849,
+        "f1-score": 0.9832167832167833,
+        "support": 60.0
+      },
+      "weighted avg": {
+        "precision": 0.9839285714285714,
+        "recall": 0.9833333333333333,
+        "f1-score": 0.9833566433566433,
+        "support": 60.0
+      }
+    },
+    "feature_importance": {
+      "Flow Duration": 0.177091,
+      "Active Mean": 0.176713,
+      "Flow IAT Mean": 0.158299,
+      "Idle Mean": 0.107983,
+      "Total Fwd Packets": 0.100617,
+      "Average Packet Size": 0.09454,
+      "Total Length of Fwd Packets": 0.075017,
+      "Fwd Packet Length Mean": 0.050233,
+      "Fwd Packet Length Max": 0.040934,
+      "Bwd Packet Length Max": 0.017755,
+      "SYN Flag Count": 0.00061,
+      "RST Flag Count": 0.000209
+    }
+  }
+}

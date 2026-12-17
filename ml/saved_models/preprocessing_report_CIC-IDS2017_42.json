@@ -1,0 +1,41 @@
+{
+  "dataset_family": "CIC-IDS2017",
+  "label_column": "Label",
+  "split_strategy": "stratified",
+  "random_seed": 42,
+  "cleaning_stats": {
+    "initial_rows": 300,
+    "duplicates_removed": 0,
+    "rows_after_cleaning": 300,
+    "inf_values_converted_to_nan": 1,
+    "excluded_columns_count": 3
+  },
+  "raw_feature_count": 19,
+  "selected_feature_count": 12,
+  "selected_features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Flow IAT Mean",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "Average Packet Size",
+    "Active Mean",
+    "Idle Mean"
+  ],
+  "train_samples": 240,
+  "test_samples": 60,
+  "class_balance_train": {
+    "BENIGN": 132,
+    "MALICIOUS": 108
+  },
+  "class_balance_test": {
+    "BENIGN": 33,
+    "MALICIOUS": 27
+  },
+  "imbalance_ratio_train": 1.222,
+  "preprocessor_path": "C:\\Harness_Ieee\\ml\\saved_models\\preprocessor_CIC-IDS2017_42.joblib"
+}

@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & Local Databases
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Large Datasets & Trained Artifacts (keep folder READMEs)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+ml/saved_models/*.joblib
+ml/saved_models/*.pkl
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/
+htmlcov/
+.coverage

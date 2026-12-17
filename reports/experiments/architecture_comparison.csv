@@ -1,0 +1,4 @@
+approach,scenarios_evaluated,precision,recall,f1_score,false_positive_rate,unsafe_autonomous_action_rate,human_review_rate,decision_accuracy,mean_response_time_ms,false_escalation_rate
+A: ML Detection Only,300,0.992647,1.0,0.99631,0.006061,0.39,0.0,0.61,1.2,0.0
+B: ML + Fixed Rules,300,0.992647,1.0,0.99631,0.006061,0.38,0.01,0.62,6.3,0.0
+C: Risk-Adaptive Harness + HITL,300,0.992647,1.0,0.99631,0.006061,0.0033,0.46,0.98,210.1,0.0

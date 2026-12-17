@@ -1,0 +1,4 @@
+algorithm,dataset_family,is_synthetic,train_samples,test_samples,accuracy,precision,recall,f1_score,false_positive_rate,roc_auc,train_time_sec,inference_ms_per_sample
+decision_tree,CIC-IDS2017,True,1200,300,0.996667,0.992647,1.0,0.99631,0.006061,0.996902,0.0295,0.1327
+random_forest,CIC-IDS2017,True,1200,300,0.996667,0.992647,1.0,0.99631,0.006061,0.999865,0.7191,1.4361
+xgboost,CIC-IDS2017,True,1200,300,0.993333,0.992593,0.992593,0.992593,0.006061,0.99991,0.3731,0.1923
